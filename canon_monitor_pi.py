@@ -21,12 +21,13 @@ logger = logging.getLogger(__name__)
 
 
 class CanonLensMonitor:
-    def __init__(self, check_interval: int = 60, headless: bool = False):
+    def __init__(self, check_interval: int = 300, headless: bool = False):
         self.check_interval = check_interval
         self.headless = headless  # Set to False when running with Xvfb
         self.product_urls: Dict[str, str] = {
             "Canon RF100-400mm F5.6-8 IS USM (Refurbished)": "https://www.usa.canon.com/shop/p/refurbished-rf100-400mm-f5-6-8-is-usm",
             "Canon RF35mm F1.4 L VCM (Refurbished)": "https://www.usa.canon.com/shop/p/refurbished-rf35mm-f1-4-l-vcm",
+            #"Canon Test Dummy": "https://www.usa.canon.com/shop/p/refurbished-rf200-800mm-f6-3-9-is-usm"
         }
         self.telegram_config = {
             "bot_token": "7731051173:AAFLO13pQk32eWQFB_Jl25UtMRbUmdJ-xQs",
@@ -59,7 +60,7 @@ class CanonLensMonitor:
             await page.goto(url, wait_until="domcontentloaded", timeout=30000)
             
             # Wait a bit for dynamic content to load
-            await asyncio.sleep(3)
+            await asyncio.sleep(10)
             
             # Check if we got an access denied page
             page_title = await page.title()

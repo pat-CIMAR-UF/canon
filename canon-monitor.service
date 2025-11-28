@@ -5,15 +5,13 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-User=pi
-WorkingDirectory=/home/pi/Canon
-Environment="DISPLAY=:99"
-ExecStartPre=/usr/bin/Xvfb :99 -screen 0 1920x1080x24 &
-ExecStart=/usr/bin/python3 /home/pi/Canon/canon_monitor_pi.py
+User=yiqun
+WorkingDirectory=/home/yiqun/workspace/canon
+ExecStart=/home/yiqun/workspace/canon/start_monitor.sh
 Restart=always
 RestartSec=60
-StandardOutput=append:/home/pi/Canon/monitor.log
-StandardError=append:/home/pi/Canon/monitor.log
+StandardOutput=append:/home/yiqun/workspace/canon/monitor.log
+StandardError=append:/home/yiqun/workspace/canon/monitor.log
 
 [Install]
 WantedBy=multi-user.target

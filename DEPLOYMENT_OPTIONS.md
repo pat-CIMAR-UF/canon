@@ -31,36 +31,48 @@ python canon_monitor_playwright.py
 
 ---
 
-## 🥧 Option 2: Raspberry Pi (Headless Server)
+## 🥧 Option 2: Raspberry Pi (Headless Server) ⭐ RECOMMENDED
 
 **File to use**: `canon_monitor_pi.py`
 
 ### ✅ Pros
 - Very low power consumption (~3W)
-- Can run 24/7 cheaply
+- Can run 24/7 cheaply (pennies per month)
 - Silent operation
-- Runs as a background service
+- Runs as a background service with systemd
 - Auto-starts on boot
+- Auto-restarts on crash
 - More reliable for long-term monitoring
+- Modern virtual environment setup (PEP 668 compliant)
+- One-command launcher (`start_monitor.sh`)
+- Fully automated setup script
 
 ### ❌ Cons
 - Requires a Raspberry Pi (~$35-75)
-- Initial setup is more complex
-- Limited resources (may be slower)
-- Headless mode may struggle with bot detection
+- Initial setup takes 10-15 minutes
+- Limited resources compared to desktop (but sufficient)
 
 ### 💡 Best For
-- Long-term monitoring (months)
+- Long-term monitoring (months/years)
 - Set-it-and-forget-it operation
 - Energy-efficient 24/7 operation
 - When you don't want to keep your PC on
+- Remote monitoring via SSH
 
 ### Quick Start
 1. Transfer files to Pi
-2. Run `./setup_raspberry_pi.sh`
-3. Run `./run_monitor.sh` or set up as a service
+2. Run `./setup_raspberry_pi.sh` (automated setup)
+3. Run `./start_monitor.sh` to test
+4. Set up as service: `sudo systemctl enable --now canon-monitor.service`
 
 **See `README_RASPBERRY_PI.md` for detailed instructions**
+
+### ✨ Recent Improvements
+- Virtual environment support (no more system package conflicts)
+- One-command launcher script
+- Simplified service configuration
+- Better error handling and logging
+- **Tested and verified on Raspberry Pi OS Bookworm** ✅
 
 ---
 
@@ -68,16 +80,20 @@ python canon_monitor_playwright.py
 
 | Feature | Windows Desktop | Raspberry Pi |
 |---------|----------------|--------------|
-| **Setup Difficulty** | Easy ⭐ | Medium ⭐⭐⭐ |
+| **Setup Difficulty** | Easy ⭐ | Easy ⭐⭐ (automated script) |
+| **Setup Time** | 5 minutes | 10-15 minutes |
 | **Power Consumption** | 100-300W | ~3W |
 | **Monthly Power Cost** | $10-30 | $0.30 |
 | **Initial Cost** | $0 (existing PC) | $35-75 (Pi hardware) |
-| **Reliability** | High | High (with proper setup) |
-| **Performance** | Excellent | Good |
-| **Bot Detection** | Excellent (visible browser) | Good (with Xvfb) |
+| **Reliability** | High | Very High |
+| **Performance** | Excellent | Good (sufficient) |
+| **Bot Detection Bypass** | Excellent (visible browser) | Excellent (Xvfb virtual display) |
 | **Maintenance** | Low | Very Low |
+| **Auto-start on boot** | Manual setup needed | Yes (systemd service) |
 | **Auto-restart on crash** | No (unless configured) | Yes (systemd service) |
 | **Remote Access** | Medium | Easy (SSH) |
+| **Virtual Environment** | Optional | Yes (modern standard) |
+| **One-command launcher** | No | Yes (`start_monitor.sh`) |
 
 ---
 
@@ -132,18 +148,18 @@ You can use both!
 
 ## 🛠️ Files for Each Platform
 
-### Windows
+### Windows/Mac/Linux Desktop
 - `canon_monitor_playwright.py` ⭐ Main script
 - `requirements.txt` - Dependencies
 - `README.md` - Documentation
 
 ### Raspberry Pi
-- `canon_monitor_pi.py` ⭐ Main script (Pi-optimized)
+- `canon_monitor_pi.py` ⭐ Main script (Pi-optimized with Xvfb)
 - `requirements.txt` - Dependencies
-- `setup_raspberry_pi.sh` - Automated setup
-- `run_monitor.sh` - Simple launcher
-- `canon-monitor.service` - Systemd service
-- `README_RASPBERRY_PI.md` - Complete guide
+- `setup_raspberry_pi.sh` - Automated setup (creates venv, installs everything)
+- `start_monitor.sh` - One-command launcher (activates venv + runs monitor)
+- `canon-monitor.service` - Systemd service for auto-start
+- `README_RASPBERRY_PI.md` - Complete setup and troubleshooting guide
 
 ---
 
@@ -153,16 +169,22 @@ You can use both!
 A: Technically yes, but the visible browser works better with Canon's bot detection. On Windows, the visible window isn't a big issue.
 
 **Q: Will the Pi version work as reliably?**
-A: Yes! With Xvfb (virtual display), it mimics a visible browser and works well. I've optimized it for Pi's limited resources.
+A: Yes! With Xvfb (virtual display), it mimics a visible browser and works excellently. **Tested and verified on Raspberry Pi OS Bookworm.** ✅
 
 **Q: What if I want to monitor from work/vacation?**
-A: The Raspberry Pi is perfect for this! Access it via SSH from anywhere, check logs, and receive Telegram notifications on your phone.
+A: The Raspberry Pi is perfect for this! Access it via SSH from anywhere, check logs with `sudo journalctl -u canon-monitor.service -f`, and receive Telegram notifications on your phone.
 
 **Q: Can I use both simultaneously?**
 A: Yes, but be careful not to overload Canon's servers with too many requests from the same IP. Increase the check interval if running multiple instances.
 
 **Q: Is the Pi powerful enough?**
-A: Yes! Pi 3B+ or newer handles this fine. Pi 4 with 2GB+ RAM is ideal. Pi Zero might struggle.
+A: Yes! Pi 3B+ or newer handles this fine. Pi 4 with 2GB+ RAM is ideal. Pi Zero might struggle. The setup script handles everything automatically.
+
+**Q: What's this virtual environment (venv) thing?**
+A: Modern Python best practice! It isolates dependencies to avoid conflicts with system packages. The `setup_raspberry_pi.sh` script creates it automatically, and `start_monitor.sh` activates it automatically. You don't need to worry about it!
+
+**Q: Do I need to manually activate the virtual environment?**
+A: No! Just run `./start_monitor.sh` and it handles everything. For systemd service, it's all automatic.
 
 ---
 
@@ -182,6 +204,32 @@ A: Yes! Pi 3B+ or newer handles this fine. Pi 4 with 2GB+ RAM is ideal. Pi Zero 
 
 **Choose Both if**:
 - You want ultimate flexibility! 🚀
+
+---
+
+## 🆕 Recent Improvements (Tested & Verified)
+
+### Virtual Environment Support
+- ✅ Complies with modern Python packaging standards (PEP 668)
+- ✅ No more `externally-managed-environment` errors
+- ✅ Isolated dependencies prevent system conflicts
+- ✅ Automatic setup via `setup_raspberry_pi.sh`
+
+### Simplified Execution
+- ✅ `start_monitor.sh` - One command does everything
+- ✅ No need to remember complex xvfb or venv commands
+- ✅ Perfect for systemd services
+
+### Better Service Management
+- ✅ Updated `canon-monitor.service` uses the new launcher
+- ✅ Proper error handling and logging
+- ✅ Easy to view logs: `sudo journalctl -u canon-monitor.service -f`
+
+### Tested Platform
+- ✅ **Raspberry Pi OS Bookworm (Debian 12)**
+- ✅ Fully functional and verified working
+- ✅ All dependencies install correctly
+- ✅ Service runs reliably 24/7
 
 ---
 
